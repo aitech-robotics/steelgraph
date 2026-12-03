@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "github_url": "https://github.com/aitech-robotics/steelgraph",
+  "article_doi": null,
+  "zenodo": {
+    "record": "24778639",
+    "doi": "10.5281/zenodo.24778639",
+    "folder": "SteelGraph-356",
+    "archives": {
+      "dataset": {
+        "filename": "dataset.zip",
+        "sha256": "bb916ec640b21ef6c3eb910952726f6288933d8d8a72b569b601e4160d72f652",
+        "bytes": 130725720,
+        "extracted_bytes": 135383490,
+        "tree_sha256": "efac4b4d570c225d9c14eee37c96e727add5e70797f6d3d8e165a47a11ad02bd"
+      },
+      "evaluation": {
+        "filename": "evaluation.zip",
+        "bytes": 1041531600,
+        "sha256": "2601164494dc2ac13fb67217a9684dc0d6aee05d50e57a6171447fab3a2ccd53",
+        "extracted_bytes": 1211555192,
+        "tree_sha256": "77227a4aa63635a52b2c26daf00b7b2dca955b8f8be74c8313c4d664fd520986"
+      }
+    }
+  },
+  "models": {
+    "convnext": {
+      "folder": "steelgraph-convnext-tiny",
+      "repository": "Sh1lovskiy/steelgraph-convnext-tiny",
+      "revision": "86fba9e8903555256c62a35ad25309941f3c9c2a",
+      "folds": {
+        "1": {
+          "filename": "purged_group_cv/cv_all_01/seed-42/epoch160.safetensors",
+          "bytes": 116281200,
+          "sha256": "e002f376eabc8e88194d2423a39c75bc770078957cfd1cbd8ef28eacd8b371ff"
+        },
+        "2": {
+          "filename": "purged_group_cv/cv_all_02/seed-42/epoch160.safetensors",
+          "bytes": 116281200,
+          "sha256": "73b6a4c7413c5579da6ff260f951b6cfb4fc3b79a15685e544183b5b1e54bad8"
+        },
+        "3": {
+          "filename": "purged_group_cv/cv_all_03/seed-42/epoch160.safetensors",
+          "bytes": 116281200,
+          "sha256": "de73f993b2a8bdd4e5244dc113e7e698c67a275431809c8610afa1c8cf20eb93"
+        },
+        "0": {
+          "filename": "all_permitted_deployment/all_permitted/seed-42/epoch160.safetensors",
+          "bytes": 116281200,
+          "sha256": "ee74f8b3edd8a10c5e4cda6953732c7a13fba3f606956f81c4cdda30915ed4cb"
+        }
+      }
+    },
+    "resnet18": {
+      "folder": "steelgraph-resnet18",
+      "repository": "Sh1lovskiy/steelgraph-resnet18",
+      "revision": "ae98be7addc9fb6739ab2f160a21f4308811b28d",
+      "folds": {
+        "1": {
+          "filename": "purged_group_cv/cv_all_01/seed-42/epoch160.safetensors",
+          "bytes": 51841880,
+          "sha256": "61995f19417d3aeef67f8a8276176f05ca64629d2a6260dd4f0e0a69dfa5706c"
+        },
+        "2": {
+          "filename": "purged_group_cv/cv_all_02/seed-42/epoch160.safetensors",
+          "bytes": 51841880,
+          "sha256": "4b36a9b55ea5695235fede73e1ad66a0fa95db271fcbf4449bc9f29bfaee8a86"
+        },
+        "3": {
+          "filename": "purged_group_cv/cv_all_03/seed-42/epoch160.safetensors",
+          "bytes": 51841880,
+          "sha256": "6d6bf74439a08502b009505820433f5dd679c4c4af33be70a59a9b04ed14e0bb"
+        },
+        "0": {
+          "filename": "all_permitted_deployment/all_permitted/seed-42/epoch160.safetensors",
+          "bytes": 51841880,
+          "sha256": "bd5bb4598c34473591fe424e0875cb8c849866176771454ae9208f2dc01aeaae"
+        }
+      }
+    }
+  },
+  "dataset_version": "1.0.0"
+}

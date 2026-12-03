@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: >-
+  Cite this software when using SteelGraph. If you use the released data or
+  checkpoints, cite the dataset version and report the checkpoint revisions.
+title: SteelGraph
+type: software
+authors:
+  - family-names: Shilov
+    given-names: Anton
+  - family-names: Shkabenkov
+    given-names: Denis
+  - family-names: Ochulin
+    given-names: Petr
+version: "1.0.0"
+repository-code: https://github.com/aitech-robotics/steelgraph
+url: https://github.com/aitech-robotics/steelgraph
+license: MIT

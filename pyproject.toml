@@ -1,0 +1,97 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steelgraph"
+version = "1.0.0"
+description = "Centreline graph reconstruction from RGB observations"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [
+  { name = "Anton Shilov" },
+  { name = "Denis Shkabenkov" },
+  { name = "Petr Ochulin" },
+]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "albumentations==2.0.8",
+  "huggingface-hub==1.32.0",
+  "numpy==2.4.3",
+  "opencv-python-headless==4.13.0.92",
+  "pillow==13.0.0",
+  "safetensors==0.7.0",
+  "scikit-image==0.26.0",
+  "scipy==1.17.1",
+  "shapely==2.1.2",
+  "tqdm==4.70.1",
+]
+
+[project.optional-dependencies]
+cpu = ["torch==2.10.0+cpu", "torchvision==0.25.0+cpu"]
+cuda = ["torch==2.10.0+cu128", "torchvision==0.25.0+cu128"]
+
+[project.urls]
+Repository = "https://github.com/aitech-robotics/steelgraph"
+
+[project.scripts]
+steelgraph = "steelgraph.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.1.1", "ruff==0.16.8"]
+
+[tool.setuptools]
+package-dir = { steelgraph = "src" }
+packages = [
+  "steelgraph",
+  "steelgraph.evaluation",
+  "steelgraph.graphs",
+  "steelgraph.graphs.postprocess_r2",
+  "steelgraph.models",
+]
+include-package-data = false
+
+[tool.setuptools.package-data]
+steelgraph = ["configs/release.json"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu128", extra = "cuda" },
+]
+torchvision = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu128", extra = "cuda" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+[tool.ruff]
+line-length = 80
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["steelgraph"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
